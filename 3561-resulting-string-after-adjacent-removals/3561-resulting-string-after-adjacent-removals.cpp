@@ -1,29 +1,18 @@
 class Solution {
 public:
     string resultingString(string s) {
-        stack<int> st;
-
-        for(char ch : s) {
-            int val = ch - 'a';
-
-            if(!st.empty() &&
-              (abs(st.top()-val) == 1 ||
-               abs(st.top()-val) == 25)) {
-                st.pop();
-            }
-            else {
-                st.push(val);
-            }
-        }
-
         string ans = "";
 
-        while(!st.empty()) {
-            ans.push_back(st.top() + 'a');
-            st.pop();
+        for(char ch : s) {
+            if(!ans.empty() &&
+              (abs(ans.back()-ch) == 1 ||
+               abs(ans.back()-ch) == 25)) {
+                ans.pop_back();
+            }
+            else {
+                ans.push_back(ch);
+            }
         }
-
-        reverse(ans.begin(), ans.end());
 
         return ans;
     }
