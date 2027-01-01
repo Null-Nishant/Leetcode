@@ -1,26 +1,21 @@
 class Solution {
 public:
     int countPrimes(int n) {
-        if (n <= 2) return 0;
-
-        vector<bool> prime(n, true);
-
-        int count = 1; // prime number 2
-
-        for (int i = 3; 1LL * i * i < n; i += 2) {
-            if (prime[i]) {
-                for (long long j = 1LL * i * i; j < n; j += 2 * i) {
-                    prime[j] = false;
+        if(n<2) return 0;
+        int count=0;
+        vector<bool>p(n,true);
+        p[0]=false;
+        p[1]=false;
+        for(int i=2;i*i<=n;i++){
+            if(p[i]==true){
+                for(int j=i+i;j<n;j+=i){
+                    p[j]=false;
                 }
             }
         }
-
-        for (int i = 3; i < n; i += 2) {
-            if (prime[i]) {
-                count++;
-            }
+        for(bool i:p){
+            if(i) count++;
         }
-
         return count;
     }
 };
